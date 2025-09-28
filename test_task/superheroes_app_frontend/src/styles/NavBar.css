@@ -1,0 +1,92 @@
+/* Основний хедер */
+.app-header {
+    width: 100%;
+    background-color: #121212;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+/* Контейнер всередині хедера */
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Назва сайту */
+.site-title a {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #ffd700;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.site-title a:hover {
+    color: #e6c200;
+}
+
+/* Навігація */
+.header-nav {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+/* Лінки */
+.nav-link {
+    font-size: 1rem;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffd700;
+}
+
+/* Кнопка Logout */
+.logout-btn {
+    background-color: #e63946;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.logout-btn:hover {
+    background-color: #c1121f;
+    transform: translateY(-2px);
+}
+
+/* Адаптивність для мобільних */
+@media (max-width: 768px) {
+    .header-container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+    }
+
+    .header-nav {
+        flex-wrap: wrap;
+        gap: 1rem;
+        width: 100%;
+    }
+
+    .nav-link,
+    .logout-btn {
+        width: 100%;
+        text-align: center;
+    }
+}

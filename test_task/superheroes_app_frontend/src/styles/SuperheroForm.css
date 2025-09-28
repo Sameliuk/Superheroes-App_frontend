@@ -1,0 +1,148 @@
+.superhero-form {
+    background-color: #3a1f4a;
+    color: #fded91;
+    padding: 2rem;
+    border-radius: 12px;
+    max-width: 600px;
+    margin: 2rem auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.superhero-form h2 {
+    text-align: center;
+    font-size: 1.8rem;
+    margin: 0 0 1rem 0;
+}
+
+/* поля вводу */
+.superhero-form input,
+.superhero-form textarea {
+    background-color: #4b2a5a;
+    color: #fcf7de;
+    border: 1px solid #6a3b7a;
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    width: 100%;
+    box-sizing: border-box;
+    transition: border 0.2s, box-shadow 0.2s;
+}
+
+.superhero-form input:focus,
+.superhero-form textarea:focus {
+    border-color: #ffd700;
+    outline: none;
+    box-shadow: 0 0 8px rgba(255, 215, 0, 0.5);
+}
+
+.superhero-form textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+/* існуючі картинки */
+.superhero-form .existing-images {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.superhero-form .image-row {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.superhero-form .image-row input {
+    flex: 1;
+}
+
+.superhero-form .image-row button {
+    background-color: #e63946;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.superhero-form .image-row button:hover {
+    background-color: #c1121f;
+    transform: translateY(-1px);
+}
+
+/* нові картинки */
+.superhero-form .new-images {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.superhero-form .new-images button {
+    background-color: #5c3672;
+    color: #fdf1af;
+    border: none;
+    border-radius: 8px;
+    padding: 0.75rem 1.5rem;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+    align-self: flex-start;
+}
+
+.superhero-form .new-images button:hover {
+    background-color: #755090;
+    transform: translateY(-1px);
+}
+
+/* кнопки форми */
+.superhero-form .form-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+}
+
+.superhero-form .form-buttons button {
+    border: none;
+    border-radius: 8px;
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+/* Cancel */
+.superhero-form .form-buttons button[type="button"] {
+    background-color: #6a3b7a;
+    color: #fff;
+}
+
+.superhero-form .form-buttons button[type="button"]:hover {
+    background-color: #8a4da2;
+    transform: translateY(-1px);
+}
+
+/* Submit */
+.superhero-form .form-buttons button[type="submit"] {
+    background-color: #ffd700;
+    color: #3a1f4a;
+}
+
+.superhero-form .form-buttons button[type="submit"]:hover {
+    background-color: #e6c200;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+    .superhero-form {
+        padding: 1.5rem;
+        gap: 1rem;
+    }
+
+    .superhero-form h2 {
+        font-size: 1.5rem;
+    }
+}
