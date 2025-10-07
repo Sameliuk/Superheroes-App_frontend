@@ -67,6 +67,19 @@
     transform: translateY(-2px);
 }
 
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
 @media (max-width: 768px) {
     .superhero-page {
         padding: 1.5rem;

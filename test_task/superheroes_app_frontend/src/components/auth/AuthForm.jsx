@@ -1,52 +1,16 @@
-import { useState } from "react"
-import { useNavigate } from "react-router-dom"
-import { signInUser, signUpUser } from "../../services/api"
+import { useAuthForm } from "../../hooks/useAuthForm"
 import "../../styles/AuthForm.css"
 
 function AuthForm({ initialMode = "signIn", onAuthSuccess }) {
-    const [mode, setMode] = useState(initialMode)
-    const [formData, setFormData] = useState({
-        fname: "",
-        sname: "",
-        email: "",
-        password: "",
-    })
-    const [error, setError] = useState("")
-    const navigate = useNavigate() // додаємо useNavigate
-
-    const handleChange = (e) => {
-        const { name, value } = e.target
-        setFormData((prev) => ({ ...prev, [name]: value }))
-    }
-
-    const handleSubmit = async (e) => {
-        e.preventDefault()
-        setError("")
-
-        try {
-            let user
-            if (mode === "signIn") {
-                user = await signInUser({
-                    email: formData.email,
-                    password: formData.password,
-                })
-            } else {
-                user = await signUpUser({
-                    fname: formData.fname,
-                    sname: formData.sname,
-                    email: formData.email,
-                    password: formData.password,
-                })
-            }
-
-            if (onAuthSuccess) onAuthSuccess(user)
-
-            // редірект на профіль після успіху
-            navigate("/profile")
-        } catch (err) {
-            setError(err.message)
-        }
-    }
+    const {
+        mode,
+        setMode,
+        formData,
+        handleChange,
+        handleSubmit,
+        error,
+        loading,
+    } = useAuthForm({ initialMode, onAuthSuccess })
 
     return (
         <div className="auth-form-container">
@@ -103,8 +67,12 @@ function AuthForm({ initialMode = "signIn", onAuthSuccess }) {
 
                 {error && <p className="auth-error">{error}</p>}
 
-                <button type="submit">
-                    {mode === "signIn" ? "Sign In" : "Sign Up"}
+                <button type="submit" disabled={loading}>
+                    {loading
+                        ? "Loading..."
+                        : mode === "signIn"
+                        ? "Sign In"
+                        : "Sign Up"}
                 </button>
             </form>
 

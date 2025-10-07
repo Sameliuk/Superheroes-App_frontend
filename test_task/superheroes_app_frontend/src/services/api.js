@@ -1,17 +1,13 @@
 const BASE_URL = "http://localhost:3000/"
 
-// допоміжна функція для заголовків з токеном
 const getAuthHeaders = () => {
-    const token = localStorage.getItem("token") // JWT
+    const token = localStorage.getItem("token")
     return {
         "Content-Type": "application/json",
         Authorization: token ? `Bearer ${token}` : "",
     }
 }
 
-// ==================== Superheroes API ====================
-
-// Отримати всіх супергероїв (з пагінацією)
 export const getAllSuperheroes = async (page = 1) => {
     const response = await fetch(`${BASE_URL}superheroes?page=${page}`, {
         headers: getAuthHeaders(),
@@ -20,7 +16,6 @@ export const getAllSuperheroes = async (page = 1) => {
     return response.json()
 }
 
-// Пошук супергероїв за ім’ям
 export const searchSuperheroes = async (name) => {
     const response = await fetch(
         `${BASE_URL}superheroes?name=${encodeURIComponent(name)}`,
@@ -69,7 +64,6 @@ export const deleteSuperhero = async (id) => {
     return response.json()
 }
 
-// Superheroes конкретно користувача
 export const getUserSuperheroes = async () => {
     const response = await fetch(`${BASE_URL}superheroes/?mine=true`, {
         headers: getAuthHeaders(),
@@ -78,17 +72,14 @@ export const getUserSuperheroes = async () => {
     return response.json()
 }
 
-export const getUserFavorites = async (userId) => {
-    const response = await fetch(`${BASE_URL}users/${userId}/favorites`, {
+export const getUserFavorites = async () => {
+    const response = await fetch(`${BASE_URL}users/favorites`, {
         headers: getAuthHeaders(),
     })
     if (!response.ok) throw new Error("Failed to fetch favorites")
     return response.json()
 }
 
-// ==================== Auth API ====================
-
-// Логін
 export const signInUser = async ({ email, password }) => {
     const response = await fetch(`${BASE_URL}users/signIn`, {
         method: "POST",
@@ -104,7 +95,6 @@ export const signInUser = async ({ email, password }) => {
     return data.user
 }
 
-// Реєстрація
 export const signUpUser = async ({ fname, sname, email, password }) => {
     const response = await fetch(`${BASE_URL}users/signUp`, {
         method: "POST",
@@ -120,24 +110,27 @@ export const signUpUser = async ({ fname, sname, email, password }) => {
     return data.user
 }
 
-export const addToFavorites = async (userId, superheroId) => {
-    const response = await fetch(`${BASE_URL}users/${userId}/favorites`, {
+export const addToFavorites = async (superheroId) => {
+    const response = await fetch(`${BASE_URL}users/favorites`, {
         method: "POST",
         headers: getAuthHeaders(),
-        body: JSON.stringify({ userId, superheroId }),
+        body: JSON.stringify({ superheroId }),
     })
-    if (!response.ok) throw new Error("Failed to add favorite")
+    if (!response.ok) {
+        const errorData = await response.json()
+        throw new Error(errorData.error || "Failed to add favorite")
+    }
     return response.json()
 }
 
-export const removeFromFavorites = async (userId, superheroId) => {
-    const response = await fetch(
-        `${BASE_URL}users/${userId}/favorites/${superheroId}`,
-        {
-            method: "DELETE",
-            headers: getAuthHeaders(),
-        }
-    )
-    if (!response.ok) throw new Error("Failed to remove from favorites")
+export const removeFromFavorites = async (superheroId) => {
+    const response = await fetch(`${BASE_URL}users/favorites/${superheroId}`, {
+        method: "DELETE",
+        headers: getAuthHeaders(),
+    })
+    if (!response.ok) {
+        const errorData = await response.json()
+        throw new Error(errorData.error || "Failed to remove favorite")
+    }
     return response.json()
 }

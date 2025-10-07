@@ -1,4 +1,3 @@
-/* Основний хедер */
 .app-header {
     width: 100%;
     background-color: #121212;
@@ -8,7 +7,6 @@
     z-index: 100;
 }
 
-/* Контейнер всередині хедера */
 .header-container {
     max-width: 1200px;
     margin: 0 auto;
@@ -18,7 +16,6 @@
     align-items: center;
 }
 
-/* Назва сайту */
 .site-title a {
     font-size: 1.8rem;
     font-weight: bold;
@@ -31,14 +28,12 @@
     color: #e6c200;
 }
 
-/* Навігація */
 .header-nav {
     display: flex;
     align-items: center;
     gap: 1.5rem;
 }
 
-/* Лінки */
 .nav-link {
     font-size: 1rem;
     color: #ffffff;
@@ -53,7 +48,6 @@
     color: #ffd700;
 }
 
-/* Кнопка Logout */
 .logout-btn {
     background-color: #e63946;
     color: #ffffff;
@@ -70,7 +64,6 @@
     transform: translateY(-2px);
 }
 
-/* Адаптивність для мобільних */
 @media (max-width: 768px) {
     .header-container {
         flex-direction: column;

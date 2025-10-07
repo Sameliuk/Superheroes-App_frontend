@@ -1,57 +1,21 @@
-import { useState, useEffect } from "react"
 import "../styles/SuperheroForm.css"
+import { useSuperheroForm } from "../hooks/useSuperheroForm"
 
 function SuperheroForm({ superhero, onSubmit, onClose }) {
-    const isEdit = !!superhero
-
-    const [formData, setFormData] = useState({
-        nickname: "",
-        real_name: "",
-        origin_description: "",
-        superpowers: "",
-        catch_phrase: "",
-        images: [], // існуючі
-    })
-    const [newImages, setNewImages] = useState([""])
-    const [removeImageIds, setRemoveImageIds] = useState([])
-
-    useEffect(() => {
-        if (isEdit) {
-            setFormData({ ...superhero })
-        }
-    }, [superhero, isEdit])
-
-    const handleChange = (e) => {
-        const { name, value } = e.target
-        setFormData((prev) => ({ ...prev, [name]: value }))
-    }
-
-    const handleNewImageChange = (index, value) => {
-        const updated = [...newImages]
-        updated[index] = value
-        setNewImages(updated)
-    }
-
-    const addNewImageField = () => {
-        setNewImages((prev) => [...prev, ""])
-    }
-
-    const removeExistingImage = (id) => {
-        setRemoveImageIds((prev) => [...prev, id])
-        setFormData((prev) => ({
-            ...prev,
-            images: prev.images.filter((img) => img.id !== id),
-        }))
-    }
+    const {
+        isEdit,
+        formData,
+        handleChange,
+        newImages,
+        handleNewImageChange,
+        addNewImageField,
+        removeExistingImage,
+        buildPayload,
+    } = useSuperheroForm(superhero)
 
     const handleSubmit = (e) => {
         e.preventDefault()
-        const payload = {
-            ...formData,
-            newImages: newImages.filter((url) => url.trim() !== ""),
-            removeImageIds,
-        }
-        onSubmit(payload)
+        onSubmit(buildPayload())
         if (onClose) onClose()
     }
 

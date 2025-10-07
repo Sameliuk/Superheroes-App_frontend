@@ -1,70 +1,26 @@
 import SuperheroCard from "../components/SuperheroCard"
-import { useState, useEffect } from "react"
-import { getAllSuperheroes, searchSuperheroes } from "../services/api"
+import { useSuperheroes } from "../hooks/useSuperheroes"
 import "../styles/Home.css"
 
 function Home() {
-    const [superheroes, setSuperheroes] = useState([])
-    const [error, setError] = useState(null)
-    const [loading, setLoading] = useState(true)
-    const [page, setPage] = useState(1)
-    const [totalPages, setTotalPages] = useState(1)
-
-    const [search, setSearch] = useState("")
-    const [searchResults, setSearchResults] = useState([])
-    const [selectedHero, setSelectedHero] = useState(null)
-
-    useEffect(() => {
-        const loadSuperheroes = async () => {
-            setLoading(true)
-            try {
-                const response = await getAllSuperheroes(page)
-                setSuperheroes(response.data)
-                setTotalPages(response.totalPages)
-            } catch (err) {
-                console.error(err)
-                setError("Failed to load superheroes...")
-            } finally {
-                setLoading(false)
-            }
-        }
-
-        // Завантажуємо тільки якщо не йде пошук
-        if (!search) loadSuperheroes()
-    }, [page, search])
-
-    const handleSearch = async (e) => {
-        const value = e.target.value
-        setSearch(value)
-        setSelectedHero(null)
-
-        if (value.length < 2) {
-            setSearchResults([])
-            return
-        }
-
-        try {
-            const response = await searchSuperheroes(value)
-            setSearchResults(response.data) // відповідь fetch — містить .data
-        } catch (err) {
-            console.error(err)
-            setSearchResults([])
-        }
-    }
-
-    const handleSelect = (e) => {
-        const heroId = e.target.value
-        const hero = searchResults.find((h) => h.id === Number(heroId))
-        setSelectedHero(hero || null)
-        setSearch("")
-        setSearchResults([])
-    }
+    const {
+        superheroes,
+        error,
+        loading,
+        page,
+        setPage,
+        totalPages,
+        search,
+        searchResults,
+        selectedHero,
+        handleSearch,
+        handleSelect,
+    } = useSuperheroes()
 
     return (
         <div className="home">
             {error && <div className="error-message">{error}</div>}
 
-            {/* Поле для пошуку */}
             <div className="search-bar">
                 <input
                     type="text"
@@ -83,14 +39,12 @@ function Home() {
                 )}
             </div>
 
-            {/* Відображення вибраного героя */}
             {selectedHero && (
                 <div className="selected-hero">
                     <SuperheroCard superhero={selectedHero} />
                 </div>
             )}
 
-            {/* Відображення списку з пагінацією */}
             {!selectedHero && (
                 <>
                     {loading ? (
