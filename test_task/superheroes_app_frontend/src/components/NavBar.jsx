@@ -4,6 +4,7 @@ import "../styles/NavBar.css"
 
 function Header() {
     const [isAuth, setIsAuth] = useState(false)
+    const [theme, setTheme] = useState("dark")
     const navigate = useNavigate()
 
     useEffect(() => {
@@ -11,10 +12,23 @@ function Header() {
         setIsAuth(!!token)
     }, [])
 
+    useEffect(() => {
+        const savedTheme = localStorage.getItem("theme") || "dark"
+        setTheme(savedTheme)
+        document.documentElement.setAttribute("data-theme", savedTheme)
+    }, [])
+
     const handleLogout = () => {
         localStorage.removeItem("token")
         setIsAuth(false)
         navigate("/signIn")
+    }
+
+    const toggleTheme = () => {
+        const newTheme = theme === "dark" ? "light" : "dark"
+        setTheme(newTheme)
+        document.documentElement.setAttribute("data-theme", newTheme)
+        localStorage.setItem("theme", newTheme)
     }
 
     return (
@@ -24,6 +38,9 @@ function Header() {
                     <Link to="/">Superhero App</Link>
                 </div>
                 <nav className="header-nav">
+                    <button onClick={toggleTheme} className="theme-btn">
+                        {theme === "dark" ? "🌞 Light" : "🌙 Dark"}
+                    </button>
                     {isAuth ? (
                         <>
                             <Link to="/profile" className="nav-link">

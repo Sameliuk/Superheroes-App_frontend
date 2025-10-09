@@ -1,3 +1,5 @@
+import { useEffect } from "react"
+import { useNavigate } from "react-router-dom"
 import SuperheroCard from "../components/SuperheroCard"
 import { useSuperheroes } from "../hooks/useSuperheroes"
 import "../styles/Home.css"
@@ -12,10 +14,34 @@ function Home() {
         totalPages,
         search,
         searchResults,
-        selectedHero,
         handleSearch,
-        handleSelect,
     } = useSuperheroes()
+
+    const navigate = useNavigate()
+
+    const handleSelect = (e) => {
+        const heroId = e.target.value
+        if (heroId) navigate(`/superheroes/${heroId}`)
+    }
+
+    useEffect(() => {
+        const cards = document.querySelectorAll(".superhero-card")
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("visible")
+                        observer.unobserve(entry.target)
+                    }
+                })
+            },
+            { threshold: 0.2 }
+        )
+
+        cards.forEach((card) => observer.observe(card))
+        return () => observer.disconnect()
+    }, [superheroes])
 
     return (
         <div className="home">
@@ -39,53 +65,41 @@ function Home() {
                 )}
             </div>
 
-            {selectedHero && (
-                <div className="selected-hero">
-                    <SuperheroCard superhero={selectedHero} />
-                </div>
-            )}
-
-            {!selectedHero && (
+            {loading ? (
+                <div className="loading">Loading...</div>
+            ) : (
                 <>
-                    {loading ? (
-                        <div className="loading">Loading...</div>
-                    ) : (
-                        <>
-                            <div className="superheroes-grid">
-                                {superheroes.map((superhero) => (
-                                    <SuperheroCard
-                                        superhero={superhero}
-                                        key={superhero.id}
-                                    />
-                                ))}
-                            </div>
+                    <div className="superheroes-grid">
+                        {superheroes.map((superhero) => (
+                            <SuperheroCard
+                                key={superhero.id}
+                                superhero={superhero}
+                            />
+                        ))}
+                    </div>
 
-                            {!search && (
-                                <div className="pagination">
-                                    <button
-                                        onClick={() =>
-                                            setPage((p) => Math.max(p - 1, 1))
-                                        }
-                                        disabled={page === 1}
-                                    >
-                                        Prev
-                                    </button>
-                                    <span>
-                                        {page} / {totalPages}
-                                    </span>
-                                    <button
-                                        onClick={() =>
-                                            setPage((p) =>
-                                                Math.min(p + 1, totalPages)
-                                            )
-                                        }
-                                        disabled={page === totalPages}
-                                    >
-                                        Next
-                                    </button>
-                                </div>
-                            )}
-                        </>
+                    {!search && (
+                        <div className="pagination">
+                            <button
+                                onClick={() =>
+                                    setPage((p) => Math.max(p - 1, 1))
+                                }
+                                disabled={page === 1}
+                            >
+                                Prev
+                            </button>
+                            <span>
+                                {page} / {totalPages}
+                            </span>
+                            <button
+                                onClick={() =>
+                                    setPage((p) => Math.min(p + 1, totalPages))
+                                }
+                                disabled={page === totalPages}
+                            >
+                                Next
+                            </button>
+                        </div>
                     )}
                 </>
             )}

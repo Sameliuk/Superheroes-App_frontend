@@ -1,4 +1,5 @@
 import "../styles/SuperheroForm.css"
+import { validateSuperheroForm } from "../utils/validation"
 import { useSuperheroForm } from "../hooks/useSuperheroForm"
 
 function SuperheroForm({ superhero, onSubmit, onClose }) {
@@ -10,11 +11,18 @@ function SuperheroForm({ superhero, onSubmit, onClose }) {
         handleNewImageChange,
         addNewImageField,
         removeExistingImage,
+        removeNewImage,
         buildPayload,
     } = useSuperheroForm(superhero)
 
     const handleSubmit = (e) => {
         e.preventDefault()
+        const error = validateSuperheroForm(formData, newImages)
+        if (error) {
+            alert(error)
+            return
+        }
+
         onSubmit(buildPayload())
         if (onClose) onClose()
     }
@@ -88,7 +96,7 @@ function SuperheroForm({ superhero, onSubmit, onClose }) {
                                 type="button"
                                 onClick={() => removeExistingImage(img.id)}
                             >
-                                Remove
+                                ✕
                             </button>
                         </div>
                     ))}
@@ -98,17 +106,28 @@ function SuperheroForm({ superhero, onSubmit, onClose }) {
             <div className="new-images">
                 <label>{isEdit ? "New Images:" : "Images:"}</label>
                 {newImages.map((url, index) => (
-                    <input
-                        key={index}
-                        type="text"
-                        value={url}
-                        onChange={(e) =>
-                            handleNewImageChange(index, e.target.value)
-                        }
-                        placeholder="Image URL"
-                    />
+                    <div key={index} className="image-row">
+                        <input
+                            type="text"
+                            value={url}
+                            onChange={(e) =>
+                                handleNewImageChange(index, e.target.value)
+                            }
+                            placeholder="Image URL"
+                        />
+                        <button
+                            type="button"
+                            onClick={() => removeNewImage(index)}
+                        >
+                            ✕
+                        </button>
+                    </div>
                 ))}
-                <button type="button" onClick={addNewImageField}>
+                <button
+                    type="button"
+                    className="add-image-btn"
+                    onClick={addNewImageField}
+                >
                     + Add another image
                 </button>
             </div>

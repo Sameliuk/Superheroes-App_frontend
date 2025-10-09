@@ -1,4 +1,6 @@
+import { useState } from "react"
 import { useAuthForm } from "../../hooks/useAuthForm"
+import { validateAuthForm } from "../../utils/validation"
 import "../../styles/AuthForm.css"
 
 function AuthForm({ initialMode = "signIn", onAuthSuccess }) {
@@ -7,10 +9,25 @@ function AuthForm({ initialMode = "signIn", onAuthSuccess }) {
         setMode,
         formData,
         handleChange,
-        handleSubmit,
-        error,
+        handleSubmit: originalSubmit,
+        error: serverError,
         loading,
     } = useAuthForm({ initialMode, onAuthSuccess })
+
+    const [validationError, setValidationError] = useState(null)
+
+    const handleSubmit = (e) => {
+        e.preventDefault()
+
+        const validationErr = validateAuthForm(formData, mode)
+        if (validationErr) {
+            setValidationError(validationErr)
+            return
+        }
+
+        setValidationError(null)
+        originalSubmit(e)
+    }
 
     return (
         <div className="auth-form-container">
@@ -65,7 +82,12 @@ function AuthForm({ initialMode = "signIn", onAuthSuccess }) {
                     />
                 </label>
 
-                {error && <p className="auth-error">{error}</p>}
+                {/* Відображаємо валідаційні та серверні помилки */}
+                {(validationError || serverError) && (
+                    <p className="auth-error">
+                        {validationError || serverError}
+                    </p>
+                )}
 
                 <button type="submit" disabled={loading}>
                     {loading

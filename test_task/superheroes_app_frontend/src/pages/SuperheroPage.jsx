@@ -102,7 +102,7 @@ function SuperheroPage() {
                         <EditSuperheroForm
                             superhero={superhero}
                             onClose={() => setIsEditing(false)}
-                            onSave={handleSave}
+                            onSubmit={handleSave}
                         />
                     </div>
                 </div>

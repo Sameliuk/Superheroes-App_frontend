@@ -1,4 +1,3 @@
-// src/hooks/useSuperheroes.js
 import { useState, useEffect } from "react"
 import { getAllSuperheroes, searchSuperheroes } from "../services/api"
 
@@ -11,9 +10,7 @@ export function useSuperheroes() {
 
     const [search, setSearch] = useState("")
     const [searchResults, setSearchResults] = useState([])
-    const [selectedHero, setSelectedHero] = useState(null)
 
-    // завантаження героїв
     useEffect(() => {
         const loadSuperheroes = async () => {
             setLoading(true)
@@ -32,11 +29,9 @@ export function useSuperheroes() {
         if (!search) loadSuperheroes()
     }, [page, search])
 
-    // пошук
     const handleSearch = async (e) => {
         const value = e.target.value
         setSearch(value)
-        setSelectedHero(null)
 
         if (value.length < 2) {
             setSearchResults([])
@@ -52,15 +47,6 @@ export function useSuperheroes() {
         }
     }
 
-    // вибір героя з результатів пошуку
-    const handleSelect = (e) => {
-        const heroId = e.target.value
-        const hero = searchResults.find((h) => h.id === Number(heroId))
-        setSelectedHero(hero || null)
-        setSearch("")
-        setSearchResults([])
-    }
-
     return {
         superheroes,
         error,
@@ -71,8 +57,6 @@ export function useSuperheroes() {
         search,
         setSearch,
         searchResults,
-        selectedHero,
         handleSearch,
-        handleSelect,
     }
 }

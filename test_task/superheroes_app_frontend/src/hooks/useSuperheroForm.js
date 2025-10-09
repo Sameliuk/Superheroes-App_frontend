@@ -14,8 +14,15 @@ export function useSuperheroForm(superhero) {
     const [removeImageIds, setRemoveImageIds] = useState([])
 
     useEffect(() => {
-        if (isEdit) {
-            setFormData({ ...superhero })
+        if (isEdit && superhero) {
+            setFormData({
+                nickname: superhero.nickname || "",
+                real_name: superhero.real_name || "",
+                origin_description: superhero.origin_description || "",
+                superpowers: superhero.superpowers || "",
+                catch_phrase: superhero.catch_phrase || "",
+                images: superhero.images || [],
+            })
         }
     }, [superhero, isEdit])
 
@@ -42,11 +49,33 @@ export function useSuperheroForm(superhero) {
         }))
     }
 
-    const buildPayload = () => ({
-        ...formData,
-        newImages: newImages.filter((url) => url.trim() !== ""),
-        removeImageIds,
-    })
+    const removeNewImage = (index) => {
+        setNewImages((prev) => prev.filter((_, i) => i !== index))
+    }
+
+    const buildPayload = () => {
+        const baseData = {
+            nickname: formData.nickname,
+            real_name: formData.real_name,
+            origin_description: formData.origin_description,
+            superpowers: formData.superpowers,
+            catch_phrase: formData.catch_phrase,
+        }
+
+        if (!isEdit) {
+            return {
+                ...baseData,
+                images: newImages.filter((url) => url.trim() !== ""),
+            }
+        }
+
+        return {
+            ...baseData,
+            images: formData.images,
+            newImages: newImages.filter((url) => url.trim() !== ""),
+            removeImageIds,
+        }
+    }
 
     return {
         isEdit,
@@ -55,6 +84,7 @@ export function useSuperheroForm(superhero) {
         newImages,
         handleNewImageChange,
         addNewImageField,
+        removeNewImage,
         removeExistingImage,
         buildPayload,
     }

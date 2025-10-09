@@ -9,6 +9,8 @@
     flex-direction: column;
     gap: 1.5rem;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    position: relative;
+    max-height: none;
 }
 
 .superhero-form h2 {
@@ -42,7 +44,8 @@
     min-height: 80px;
 }
 
-.superhero-form .existing-images {
+.superhero-form .existing-images,
+.superhero-form .new-images {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
@@ -56,6 +59,7 @@
 
 .superhero-form .image-row input {
     flex: 1;
+    min-width: 0;
 }
 
 .superhero-form .image-row button {
@@ -63,9 +67,13 @@
     color: #fff;
     border: none;
     border-radius: 6px;
-    padding: 0.5rem 1rem;
+    padding: 0.5rem 0.5rem;
     cursor: pointer;
     transition: background-color 0.2s, transform 0.2s;
+    font-size: 0.85rem;
+    width: 35px;
+    min-width: 35px;
+    text-align: center;
 }
 
 .superhero-form .image-row button:hover {
@@ -73,24 +81,21 @@
     transform: translateY(-1px);
 }
 
-.superhero-form .new-images {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-}
-
-.superhero-form .new-images button {
+.superhero-form .new-images .add-image-btn {
     background-color: #5c3672;
     color: #fdf1af;
     border: none;
     border-radius: 8px;
-    padding: 0.75rem 1.5rem;
+    padding: 0.5rem;
     cursor: pointer;
     transition: background-color 0.2s, transform 0.2s;
     align-self: flex-start;
+    width: 100%;
+    min-width: 50px;
+    text-align: center;
 }
 
-.superhero-form .new-images button:hover {
+.superhero-form .new-images .add-image-btn:hover {
     background-color: #755090;
     transform: translateY(-1px);
 }
@@ -99,6 +104,7 @@
     display: flex;
     justify-content: flex-end;
     gap: 1rem;
+    flex-wrap: wrap;
 }
 
 .superhero-form .form-buttons button {
@@ -132,11 +138,49 @@
 
 @media (max-width: 768px) {
     .superhero-form {
+        width: 95%;
         padding: 1.5rem;
         gap: 1rem;
+        margin: 1.5rem auto;
     }
 
     .superhero-form h2 {
         font-size: 1.5rem;
+    }
+
+    .superhero-form input,
+    .superhero-form textarea {
+        font-size: 0.95rem;
+        padding: 0.6rem 0.8rem;
+    }
+
+    .superhero-form .form-buttons {
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    .superhero-form .form-buttons button {
+        width: 100%;
+        max-width: 180px;
+    }
+
+    .superhero-form .image-row {
+        flex-direction: row;
+        gap: 0.3rem;
+    }
+
+    .superhero-form .image-row input {
+        flex: 1;
+    }
+
+    .superhero-form .image-row button {
+        width: 30px;
+        font-size: 0.8rem;
+        padding: 0.35rem 0.4rem;
+    }
+
+    .superhero-form .new-images .add-image-btn {
+        width: 100%;
+        min-width: 40px;
     }
 }

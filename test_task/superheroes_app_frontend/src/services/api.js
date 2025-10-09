@@ -36,7 +36,7 @@ export const getSingleSuperhero = async (id) => {
 }
 
 export const createSuperhero = async (superheroData) => {
-    const response = await fetch(`${BASE_URL}superheroes/create`, {
+    const response = await fetch(`${BASE_URL}superheroes`, {
         method: "POST",
         headers: getAuthHeaders(),
         body: JSON.stringify(superheroData),

@@ -1,4 +1,3 @@
-// src/hooks/useUserSuperheroes.js
 import { useState, useEffect } from "react"
 import {
     getUserSuperheroes,
@@ -16,7 +15,6 @@ export function useUserSuperheroes() {
     const token = getToken()
     const loggedIn = isLoggedIn()
 
-    // завантаження даних
     useEffect(() => {
         const fetchData = async () => {
             if (!loggedIn) return
@@ -40,7 +38,6 @@ export function useUserSuperheroes() {
         fetchData()
     }, [loggedIn, token])
 
-    // створення нового героя
     const handleCreateSuperhero = async (newSuperhero) => {
         try {
             const createdSuperhero = await createSuperhero(newSuperhero, token)
